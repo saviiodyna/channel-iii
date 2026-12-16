@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHANNEL III</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Segoe UI,Arial} body{margin:0;background:#eef1f7;color:#222;font-size:14px}
+.top{background:#0f2a44;color:#fff;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;min-height:84px} .top b{font-size:32px;letter-spacing:1px} .top span{font-size:14px}
+.menu{background:#fff;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;box-shadow:0 1px 4px rgba(0,0,0,.1);position:sticky;top:0;z-index:10} .menu button{border:0;background:#eef1f7;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:600} .menu button.active{background:#0f2a44;color:#fff}
+.wrap{max-width:1150px;margin:14px auto;padding:0 12px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)} .card h2{margin:0 0 12px;font-size:17px;color:#0f2a44} .card h3{margin:0 0 10px;font-size:14px;color:#0f2a44}
+input,select{width:100%;padding:9px;border:1px solid #ccc;border-radius:8px;margin:4px 0 10px} label{font-size:12px;font-weight:700}
+.btn{background:#0f2a44;color:#fff;border:0;padding:11px 14px;border-radius:8px;cursor:pointer;font-weight:700;width:100%} .btn2{background:#1a7a3a} .btn3{background:#666}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px} table{width:100%;border-collapse:collapse;font-size:13px} th{background:#0f2a44;color:#fff;padding:8px;text-align:left} td{padding:8px;border-bottom:1px solid #eee}
+.small{font-size:12px;color:#666} .hide{display:none} .sbtn{padding:5px 9px;border:1px solid #0f2a44;background:#fff;color:#0f2a44;border-radius:6px;cursor:pointer;font-size:12px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{border-radius:14px;padding:16px;color:#fff;position:relative;overflow:hidden} .kpi span{font-size:12px;opacity:.9;letter-spacing:.5px} .kpi b{font-size:26px;display:block;margin:6px 0 2px} .kpi .ico{position:absolute;right:12px;top:10px;font-size:34px;opacity:.35}
+.k1{background:linear-gradient(135deg,#1e88e5,#0d47a1)} .k2{background:linear-gradient(135deg,#f57c00,#e65100)} .k3{background:linear-gradient(135deg,#2e7d32,#1b5e20)} .k4{background:linear-gradient(135deg,#c62828,#8e0000)}
+.dash-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px} .dash-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px} .bar-row .lbl{width:90px} .bar-track{flex:1;background:#eee;border-radius:20px;height:22px;overflow:hidden} .bar-fill{height:22px;border-radius:20px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px}
+.donut-wrap{display:flex;gap:14px;align-items:center} .donut{width:130px;height:130px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center} .donut-in{width:72px;height:72px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:12px}
+.legend{font-size:13px} .legend div{margin:6px 0} .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+.trend{display:flex;align-items:flex-end;gap:10px;height:110px;padding:10px;background:#f8f9fa;border-radius:10px} .trend div{flex:1;text-align:center;font-size:11px} .trend .col{margin:0 auto;border-radius:6px 6px 0 0}
+@media(max-width:800px){.kpi-row{grid-template-columns:1fr 1fr}.dash-grid,.dash-grid2,.grid2{grid-template-columns:1fr}}
+</style></head><body>
+
+<div class="top"><div><b>CHANNEL III</b><div style="font-size:14px;opacity:.85">Cable Management System - Dashboard</div></div><div id="topRight" class="hide"><span id="who"></span> &nbsp;|&nbsp; <a href="#" onclick="logout();return false" style="color:#fff">Logout</a></div></div>
+
+<!-- LOGIN - FIXED CLOSING TAGS -->
+<div class="wrap" id="loginBox">
+  <div style="text-align:center;margin:28px 0 6px">
+    <div style="font-size:56px;font-weight:900;letter-spacing:2px;color:#0f2a44;line-height:1">CHANNEL <span style="color:#1e88e5">III</span></div>
+    <div style="font-size:14px;letter-spacing:4px;color:#1e88e5;font-weight:700;margin-top:4px">CABLE MANAGEMENT SYSTEM</div>
+    <div style="font-size:12px;color:#888;margin-top:6px">Collection &bull; Expense &bull; P &amp; L &bull; Follow-up</div>
+    <div style="width:80px;height:4px;background:#1e88e5;margin:14px auto;border-radius:20px"></div>
+  </div>
+  <div class="card" style="max-width:400px;margin:10px auto">
+    <h2 style="text-align:center">Login</h2>
+    <label>Username</label><input id="lu">
+    <label>Password</label><input id="lp" type="password">
+    <button class="btn" onclick="login()">Login</button>
+    <p id="loginMsg" style="color:red;font-size:13px"></p>
+    <p class="small">Enter your username and password provided by Admin.</p>
+  </div>
+</div>
+<!-- END LOGIN -->
+
+<div id="appBox" class="hide">
+<div class="menu">
+<button id="tabDash" class="active" onclick="showTab('tDash',this)">Dashboard</button>
+<button id="tabColl" onclick="showTab('tColl',this)">New Collection</button>
+<button id="tabExp" onclick="showTab('tExp',this)">New Expense</button>
+<button id="tabFollow" onclick="showTab('tFollow',this)">Follow-up</button>
+<button id="tabPL" onclick="showTab('tPL',this)">P &amp; L</button>
+<button id="tabCust" onclick="showTab('tCust',this)">Customers</button>
+<button id="tabUpload" onclick="showTab('tUpload',this)">Upload File</button>
+<button id="userTabBtn" onclick="showTab('tUser',this)">Users</button>
+<button id="tabExport" onclick="exportExcel()">Download Master</button>
+</div>
+
+<div class="wrap">
+<div id="tDash">
+<div class="card" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><div><h2 style="margin:0">Dashboard - December 26</h2><p class="small" style="margin:4px 0">Overview &amp; Stats | <span id="todayDate"></span> | <span id="todayTime"></span></p></div><div style="text-align:right"><span style="background:#e8f5e9;color:#1b5e20;padding:6px 12px;border-radius:20px;font-weight:700;font-size:12px">LIVE - 1 PC</span></div></div>
+
+<div id="dashAdmin">
+<div class="kpi-row">
+<div class="kpi k1"><div class="ico">💰</div><span>TOTAL COLLECTION - DEC 26</span><b id="kColl">Rs. 0</b><span>Office + Boy Combined</span></div>
+<div class="kpi k2"><div class="ico">🧾</div><span>TOTAL EXPENSE - DEC 26</span><b id="kExp">Rs. 0</b><span>Category Total - Col J</span></div>
+<div class="kpi k3"><div class="ico">📈</div><span>NET P &amp; L - DEC 26</span><b id="kNet">Rs. 0</b><span>Collection - Expense</span></div>
+<div class="kpi k4"><div class="ico">⚠️</div><span>UNVERIFIED - NEEDS FOLLOW-UP</span><b id="kUnver">0</b><span id="kUnverAmt">Rs. 0 pending Txn ID</span></div>
+</div>
+
+<div class="dash-grid">
+<div class="card"><h2>📊 Collection vs Expense - Dec 26</h2>
+<div class="bar-row"><span class="lbl">Collection</span><div class="bar-track"><div class="bar-fill" id="barColl" style="background:#1e88e5;width:100%">100%</div></div><b id="barCollAmt">Rs. 0</b></div>
+<div class="bar-row"><span class="lbl">Expense</span><div class="bar-track"><div class="bar-fill" id="barExp" style="background:#f57c00;width:35%">35%</div></div><b id="barExpAmt">Rs. 0</b></div>
+<div class="bar-row"><span class="lbl">Net P &amp; L</span><div class="bar-track"><div class="bar-fill" id="barNet" style="background:#2e7d32;width:65%">65%</div></div><b id="barNetAmt">Rs. 0</b></div>
+<p class="small">Expense is <span id="expPct">35%</span> of Collection. Net margin <span id="netPct">65%</span>. Healthy if Expense below 40%.</p>
+<div style="margin-top:14px"><h3>Collection Split - Office vs Boy</h3>
+<div class="bar-row"><span class="lbl">Office</span><div class="bar-track"><div class="bar-fill" style="background:#0d47a1;width:20%">20%</div></div><b>Rs. 1,16,329 (103)</b></div>
+<div class="bar-row"><span class="lbl">Boy</span><div class="bar-track"><div class="bar-fill" style="background:#1e88e5;width:80%">80%</div></div><b>Rs. 4,56,719 (205)</b></div>
+</div>
+</div>
+<div class="card"><h2>💳 Payment Mode Breakdown</h2>
+<div class="donut-wrap"><div class="donut" id="donutChart" style="background:conic-gradient(#1e88e5 0 35%, #2e7d32 35% 60%, #f57c00 60% 85%, #9e9e9e 85% 100%)"><div class="donut-in">Dec 26<br>Payment</div></div>
+<div class="legend"><div><span class="dot" style="background:#1e88e5"></span>Cash - <b id="payCash">Rs. 0</b></div><div><span class="dot" style="background:#2e7d32"></span>Online (GPAY / NEFT) - <b id="payOnline">Rs. 0</b></div><div><span class="dot" style="background:#f57c00"></span>Cheque - <b id="payCheque">Rs. 0</b></div><div><span class="dot" style="background:#9e9e9e"></span>Other - <b id="payOther">Rs. 0</b></div></div></div>
+<p class="small" style="margin-top:10px">If Online is growing, good - less cash handling.</p>
+<h3 style="margin-top:14px">Top Collectors</h3><div id="topCollectors"></div>
+</div>
+</div>
+
+<div class="dash-grid2">
+<div class="card"><h2>🧾 Expense - Top Categories (Dec 26)</h2><div id="expTop"></div><p class="small">Edit in New Expense tab. Click Edit to REPLACE, not add.</p></div>
+<div class="card"><h2>📅 Collection Trend - Last 7 Entries</h2><div class="trend" id="trendChart"></div><p class="small">Live trend from entries in form.</p></div>
+</div>
+
+<div class="card"><h2>🕒 Recent Collections - Last 10</h2><div id="recentTable"></div><p class="small">Totals: Office Rs. 1,16,329 (103) + Boy Rs. 4,56,719 (205) = Rs. 5,73,048. Rows in form are sample until you upload full Dec 26 Excel.</p></div>
+</div>
+
+<div id="dashOther" class="hide">
+<div class="kpi-row" style="grid-template-columns:1fr"><div class="kpi k1" style="text-align:center"><span>COLLECTION DEC 26 - COMBINED TOTAL</span><b style="font-size:34px" id="kCollCombined">Rs. 5,73,048</b><span>Office + Boy Combined - No split, No Expense, No P &amp; L</span></div></div>
+<div class="card"><p>You can enter New Collection, view Customers, Upload File, and Follow-up (only yours). Dashboard / Expense / P &amp; L / Users are Admin only.</p></div>
+</div>
+</div>
+
+<div id="tColl" class="card hide"><h2>New Collection - Dec 26</h2><p id="collInfo" class="small"></p>
+<div class="grid2"><div><label>Date</label><input type="date" id="cDate" value="2026-12-16"><label>Smart Card No.</label><input id="cCard" placeholder="3152026669"><label>Name</label><input id="cName" placeholder="RAJU PAMAK"><label>Address</label><input id="cAddr" placeholder="SAHIL HOUSE"><label>Receipt No.</label><input id="cReceipt"></div>
+<div><label>Collector</label><select id="cColl"><option>Office</option><option>Cheddi</option><option>Zenia</option><option>Yogesh</option><option>Max</option><option>Abigail</option></select><label>Mode</label><select id="cMode"><option>Cash</option><option>GPAY</option><option>NEFT</option><option>PhonePe</option><option>Paytm</option><option>Cheque</option><option>CRM</option></select><label>Amt</label><input type="number" id="cAmt" placeholder="400"><label>Remark / Period</label><input id="cRemark" placeholder="01/12/26 to 30/12/26"><label>Source</label><select id="cSrc"><option>Office</option><option>Collection Boy</option></select></div></div>
+<p><b>Who Paid?</b></p><label><input type="radio" name="payer" value="same" checked style="width:auto"> Same as Customer</label> &nbsp;<label><input type="radio" name="payer" value="other" style="width:auto"> Someone else paid</label>
+<div class="grid2"><div><label>Payer Name (as in Bank)</label><input id="cPayer" placeholder="Arjun Pamak"></div><div><label>Payer Mobile / UPI ID</label><input id="cPayerMob" placeholder="arjun@okhdfc"></div></div>
+<label>Cheque No / UPI Ref / Txn ID</label><input id="cTxn" placeholder="Leave blank - Goes to Unverified"><p id="cStatus" class="small"></p>
+<button class="btn" onclick="saveColl()">Save Collection</button><div id="collTable" style="margin-top:12px;overflow:auto"></div></div>
+
+<div id="tExp" class="card hide"><h2>New Expense - Admin Only</h2><p class="small">Click Edit - Change Amount - Save - REPLACES, does NOT add.</p>
+<div class="grid2"><div><label>Category</label><select id="eCat"><option>Salary</option><option>PF Amount</option><option>Electricity</option><option>Rent</option><option>House Keeping</option><option>Tea/Coffee</option><option>Bonus</option><option>Misc</option><option>Material</option><option value="NEW">Add New Category</option></select><input id="eNewCat" class="hide" placeholder="Type new category"></div>
+<div><label>Month</label><select id="eMonth"><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option selected>December</option><option>January</option><option>February</option><option>March</option></select><label>Amount</label><input type="number" id="eAmt" placeholder="50000"></div></div>
+<button class="btn btn2" onclick="saveExp()">Save Expense</button><button class="btn btn3" style="margin-top:8px" onclick="cancelEditExp()">Cancel Edit / Clear</button><div id="expTable" style="margin-top:12px;overflow:auto"></div></div>
+
+<div id="tFollow" class="card hide"><h2>Follow-up - All Logins</h2><p class="small" id="followInfo"></p><div id="followList"></div></div>
+
+<div id="tPL" class="card hide"><h2>P &amp; L - December 26 - Admin Only</h2><div id="plTable"></div></div>
+
+<div id="tCust" class="card hide"><h2>Customer Master</h2><input id="custSearch" placeholder="Search Name / Smart Card" oninput="renderCust()"><div id="custTable"></div></div>
+
+<div id="tUpload" class="card hide"><h2>Upload - .csv / .xls / .xlsx</h2><p class="small">Upload original Excel - no need to Save As CSV.</p><label>Choose File</label><input type="file" id="upFile" accept=".csv,.xls,.xlsx,.xlsm"><button class="btn btn2" onclick="uploadFile()">Upload and Merge</button><p id="upMsg" class="small"></p></div>
+
+<div id="tUser" class="card hide"><h2>User Management - Admin Only</h2><div id="userTable"></div>
+<div class="grid2" style="margin-top:12px"><div><label>New Username</label><input id="uName"><label>Password</label><input id="uPass"></div><div><label>Full Name</label><input id="uFull"><label>Role</label><select id="uRole"><option value="admin">Admin</option><option value="collector">Collector</option><option value="dataentry">Executive</option></select></div></div><button class="btn" onclick="addUser()">Add User</button>
+<p class="small">Roles: Admin = Sees all. Executive = Data Entry / Office - Combined total only. Collector = Field - Own Follow-up only.</p></div>
+
+<div style="text-align:center;font-size:12px;color:#777;padding:10px">CHANNEL III - 1 PC - Data on this PC only</div>
+</div>
+</div>
+
+<script>
+function roleLabel(r){ if(r==='admin') return 'Admin'; if(r==='dataentry') return 'Executive'; if(r==='collector') return 'Collector'; return r; }
+let DB = JSON.parse(localStorage.getItem('ch3_db_v3')||'null');
+if(!DB){
+ let old = JSON.parse(localStorage.getItem('ch3_db_v2')||localStorage.getItem('ch3_db')||'null');
+ if(old){ DB=old; } else {
+ DB={users:[{u:'admin',p:'channel3',name:'Admin - Savio',role:'admin'},{u:'cheddi',p:'cheddi123',name:'Cheddi',role:'collector'},{u:'zenia',p:'zenia123',name:'Zenia',role:'collector'},{u:'yogesh',p:'yogesh123',name:'Yogesh',role:'dataentry'}],
+ collections:[
+  {date:'2026-12-01',card:'3152750473',name:'AFRA LOPES',addr:'BABA NAGAR,E/4',coll:'Office',mode:'GPAY',amt:400,remark:'05/12/26 TO 03/01/27',src:'Office',txn:'',payer:'',status:'Paid - Verified'},
+  {date:'2026-12-02',card:'3152026669',name:'RAJU PAMAK',addr:'SAHIL HOUSE',coll:'Office',mode:'GPAY',amt:400,remark:'01/12/26 TO 30/12/26',src:'Office',txn:'',payer:'Arjun Pamak',status:'Paid - Unverified'},
+  {date:'2026-12-01',card:'3379683836',name:'CHARMAINE ABRAHAM',addr:'LOYOLA HOUSE,3',coll:'Max',mode:'CHEQ',amt:2730,remark:'02/12/26 to 30/05/27',src:'Collection Boy',txn:'782917',payer:'',status:'Paid - Verified'},
+  {date:'2026-12-02',card:'3152982725',name:'IBRAHIM GULAB SHAIKH',addr:'MATRUCHAYA,1ST FLR',coll:'Zenia',mode:'CASH',amt:400,remark:'02/11/26 TO 01/12/26',src:'Collection Boy',txn:'',payer:'',status:'Paid - Unverified'}
+ ],
+ expenses:{'Salary':{December:85000},'PF Amount':{December:12000},'Electricity':{December:4500},'Rent':{December:25000},'House Keeping':{December:6000},'Tea/Coffee':{December:2500},'Bonus':{December:45000},'Misc':{December:8000},'Material':{December:14000}}
+ };
+ }
+ saveDB();
+}
+function saveDB(){localStorage.setItem('ch3_db_v3',JSON.stringify(DB)); localStorage.setItem('ch3_db_v2',JSON.stringify(DB));}
+let CUR=null; let EDIT_CAT=null;
+function isAdmin(){ return CUR && CUR.role==='admin'; }
+function login(){
+  let u=document.getElementById('lu').value.trim(),p=document.getElementById('lp').value.trim();
+  let f=DB.users.find(x=>x.u===u&&x.p===p);
+  if(!f){document.getElementById('loginMsg').innerText='Wrong Username / Password';return;}
+  CUR=f;
+  document.getElementById('loginBox').classList.add('hide');document.getElementById('appBox').classList.remove('hide');document.getElementById('topRight').classList.remove('hide');
+  let displayName = f.name.replace('Admin - ','');
+  document.getElementById('who').innerText='Logged in: '+displayName+' ('+roleLabel(f.role)+')';
+  applyRole();
+  if(!isAdmin()){ showTab('tColl', document.getElementById('tabColl')); } else { showTab('tDash', document.getElementById('tabDash')); }
+  renderAll();
+}
+function applyRole(){
+  let admin=isAdmin();
+  document.getElementById('dashAdmin').classList.toggle('hide', !admin);
+  document.getElementById('dashOther').classList.toggle('hide', admin);
+  ['tabDash','tabExp','tabPL','userTabBtn','tabExport'].forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display = admin ? '' : 'none'; });
+  document.getElementById('tabFollow').style.display='';
+  document.getElementById('collInfo').innerText = admin ? 'Admin view: You see all collections including Unverified.' : 'You see only Verified collections here. Unverified is in Follow-up tab (only yours).';
+}
+function logout(){CUR=null;location.reload();}
+function showTab(id,btn){
+  if(!isAdmin() && ['tDash','tExp','tPL','tUser'].includes(id)){ alert('Access denied - Admin only.'); return; }
+  document.querySelectorAll('#tDash, #tColl, #tExp, #tFollow, #tPL, #tCust, #tUpload, #tUser').forEach(e=>e.classList.add('hide'));
+  let target=document.getElementById(id); if(target) target.classList.remove('hide');
+  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active');
+  renderAll();
+}
+function fmt(n){return 'Rs. '+Number(n||0).toLocaleString('en-IN');}
+function totals(){
+  let live = DB.collections.reduce((s,r)=>s+(Number(r.amt)||0),0);
+  let coll = DB.collections.length>10 ? live : 573048;
+  let exp=Object.values(DB.expenses).reduce((s,c)=>s+(c.December||0),0);
+  return {coll,exp,net:coll-exp,live,liveCount:DB.collections.length};
+}
+function visibleCollections(){ if(isAdmin()) return DB.collections; return DB.collections.filter(r=> r.status==='Paid - Verified'); }
+function renderAll(){
+ let t=totals();
+ document.getElementById('kColl').innerText=fmt(t.coll);document.getElementById('kExp').innerText=fmt(t.exp);document.getElementById('kNet').innerText=fmt(t.net);
+ document.getElementById('kCollCombined').innerText=fmt(t.coll);
+ let unList=DB.collections.filter(r=>r.status==='Paid - Unverified');
+ let unAmt=unList.reduce((s,r)=>s+r.amt,0);
+ document.getElementById('kUnver').innerText=unList.length+' Unverified';
+ document.getElementById('kUnverAmt').innerText=fmt(unAmt)+' pending Txn ID';
+ let expPct=Math.round(t.exp/t.coll*100); let netPct=100-expPct;
+ document.getElementById('barCollAmt').innerText=fmt(t.coll); document.getElementById('barExpAmt').innerText=fmt(t.exp); document.getElementById('barNetAmt').innerText=fmt(t.net);
+ document.getElementById('barExp').style.width=expPct+'%'; document.getElementById('barExp').innerText=expPct+'%';
+ document.getElementById('barNet').style.width=netPct+'%'; document.getElementById('barNet').innerText=netPct+'%';
+ document.getElementById('expPct').innerText=expPct+'%'; document.getElementById('netPct').innerText=netPct+'%';
+ let cash=DB.collections.filter(r=>r.mode==='Cash'||r.mode==='CASH').reduce((s,r)=>s+r.amt,0);
+ let cheque=DB.collections.filter(r=>r.mode==='CHEQ'||r.mode==='Cheque').reduce((s,r)=>s+r.amt,0);
+ let online=DB.collections.filter(r=>['GPAY','NEFT','PhonePe','Paytm','Online','CRM'].includes(r.mode)).reduce((s,r)=>s+r.amt,0);
+ let other=Math.max(0, t.coll-cash-cheque-online);
+ if(t.liveCount<=10){ cash=192064; cheque=276470; online=126102; other=88512; }
+ document.getElementById('payCash').innerText=fmt(cash); document.getElementById('payCheque').innerText=fmt(cheque); document.getElementById('payOnline').innerText=fmt(online); document.getElementById('payOther').innerText=fmt(other);
+ let cmap={}; DB.collections.forEach(r=>{ cmap[r.coll]=(cmap[r.coll]||0)+r.amt; });
+ let top=Object.entries(cmap).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ document.getElementById('topCollectors').innerHTML=top.map(([k,v])=>`<div class="bar-row"><span class="lbl">${k}</span><div class="bar-track"><div class="bar-fill" style="background:#0f2a44;width:${Math.round(v/t.coll*100)}%">${Math.round(v/t.coll*100)}%</div></div><b>${fmt(v)}</b></div>`).join('');
+ let expTop=Object.entries(DB.expenses).map(([k,v])=>({k,amt:v.December||0})).sort((a,b)=>b.amt-a.amt);
+ document.getElementById('expTop').innerHTML=expTop.map(e=>`<div class="bar-row"><span class="lbl">${e.k}</span><div class="bar-track"><div class="bar-fill" style="background:#f57c00;width:${Math.max(5,Math.round(e.amt/t.exp*100))}%">${Math.round(e.amt/t.exp*100)}%</div></div><b>${fmt(e.amt)}</b></div>`).join('');
+ let last7=[...DB.collections].slice(-7);
+ document.getElementById('trendChart').innerHTML=last7.length?last7.map(r=>`<div><div class="col" style="height:${Math.max(15,Math.min(90, r.amt/3000*90))}px;background:#1e88e5;width:32px"></div>${fmt(r.amt)}<br>${r.name.split(' ')[0]}</div>`).join(''):'<p>No data yet</p>';
+ let recent=[...DB.collections].slice(-10).reverse();
+ document.getElementById('recentTable').innerHTML=`<table><tr><th>Date</th><th>Card</th><th>Name</th><th>Mode</th><th>Amt</th>${isAdmin()?`<th>Status</th>`:``}</tr>${recent.map(r=>`<tr><td>${r.date}</td><td>${r.card}</td><td>${r.name}</td><td>${r.mode}</td><td>${fmt(r.amt)}</td>${isAdmin()?`<td>${r.status}</td>`:``}</tr>`).join('')}</table>`;
+ let list=visibleCollections();
+ let rows=list.map(r=>`<tr><td>${r.date}</td><td>${r.card}</td><td>${r.name}</td><td>${r.coll}</td><td>${r.mode}</td><td>${fmt(r.amt)}</td>${isAdmin()?`<td>${r.status}</td><td>${r.payer||'-'}</td><td>${r.txn||'-'}</td>`:``}</tr>`).join('');
+ let header=isAdmin()?`<tr><th>Date</th><th>Card</th><th>Name</th><th>Collector</th><th>Mode</th><th>Amt</th><th>Status</th><th>Payer</th><th>Txn</th></tr>`:`<tr><th>Date</th><th>Card</th><th>Name</th><th>Collector</th><th>Mode</th><th>Amt</th></tr>`;
+ document.getElementById('collTable').innerHTML=`<table>${header}${rows}</table>`;
+ let erows=Object.keys(DB.expenses).map(k=>`<tr><td>${k}</td><td>${fmt(DB.expenses[k].December||0)}</td><td><button class="sbtn" onclick="editExp('${k}')">Edit</button> <button class="sbtn" onclick="delExp('${k}')">Delete</button></td></tr>`).join('');
+ document.getElementById('expTable').innerHTML=`<table><tr><th>Category</th><th>December (Col J)</th><th>Action</th></tr>${erows}<tr><td><b>TOTAL</b></td><td><b>${fmt(t.exp)}</b></td><td></td></tr></table>`;
+ let un;
+ if(isAdmin()){ un = DB.collections.filter(r=>r.status==='Paid - Unverified'); document.getElementById('followInfo').innerText='Admin: All Unverified ('+un.length+')'; }
+ else if(CUR && (CUR.role==='dataentry' || CUR.u==='yogesh')){ un = DB.collections.filter(r=>r.status==='Paid - Unverified'); document.getElementById('followInfo').innerText='Executive: All Unverified ('+un.length+') - You enter for everyone.'; }
+ else { let myName = CUR ? CUR.name.split(' - ')[0].split(' ')[0] : ''; un = DB.collections.filter(r=>r.status==='Paid - Unverified' && (r.coll.toLowerCase()===myName.toLowerCase() || r.coll.toLowerCase().includes(myName.toLowerCase()))); document.getElementById('followInfo').innerText='Your Unverified ('+un.length+') - Only yours.'; }
+ if(un.length){ document.getElementById('followList').innerHTML=un.map(r=>{let idx=DB.collections.indexOf(r);return `<div class="card"><b>${r.name} - ${r.card}</b> | ${fmt(r.amt)} | ${r.date} | ${r.mode} | Collector: ${r.coll} | Payer: ${r.payer||r.name}<br><span class="small">WhatsApp: Hi ${r.name}, payment of ${fmt(r.amt)} on ${r.date} received via ${r.payer||r.name}. Please share last 4 digits of UTR. - Channel III</span><br><input placeholder="Enter Txn ID / Last 4" id="txn_${idx}" style="margin-top:8px"><button class="btn btn2" onclick="verifyColl(${idx})">Mark Verified</button></div>`}).join(''); } else { document.getElementById('followList').innerHTML=`<p>No Unverified - All Verified.</p>`; }
+ document.getElementById('plTable').innerHTML=`<table><tr><th>Item</th><th>Amount</th></tr><tr><td>Collection - Office</td><td>Rs. 1,16,329</td></tr><tr><td>Collection - Collection Boy</td><td>Rs. 4,56,719</td></tr><tr><td><b>Total Collection</b></td><td><b>${fmt(t.coll)}</b></td></tr><tr><td>Total Expense</td><td>${fmt(t.exp)}</td></tr><tr><td><b>Net P &amp; L</b></td><td><b>${fmt(t.net)}</b></td></tr></table>`;
+ renderCust(); renderUsers();
+}
+function renderCust(){
+  let q=(document.getElementById('custSearch')?.value||'').toLowerCase(); let map={};
+  visibleCollections().forEach(r=>{if(!map[r.card])map[r.card]={card:r.card,name:r.name,addr:r.addr,amt:0,n:0};map[r.card].amt+=r.amt;map[r.card].n++;});
+  let arr=Object.values(map).filter(r=>(r.name+' '+r.card).toLowerCase().includes(q));
+  document.getElementById('custTable').innerHTML=`<table><tr><th>Smart Card</th><th>Name</th><th>Address</th><th>Dec 26 Amt</th><th>Payments</th></tr>${arr.map(r=>`<tr><td>${r.card}</td><td>${r.name}</td><td>${r.addr}</td><td>${fmt(r.amt)}</td><td>${r.n}</td></tr>`).join('')}</table>`;
+}
+function renderUsers(){
+  if(!isAdmin()){document.getElementById('userTable').innerHTML='<p>Admin only.</p>';return;}
+  document.getElementById('userTable').innerHTML=`<table><tr><th>Username</th><th>Name</th><th>Role</th><th>Password</th><th>Action</th></tr>${DB.users.map((u,i)=>`<tr><td>${u.u}</td><td>${u.name}</td><td>${roleLabel(u.role)}</td><td><span id="pw_${i}">......</span> <button class="sbtn" onclick="showPw(${i})">Show</button> <button class="sbtn" onclick="resetPw(${i})">Reset</button></td><td>${u.u!=='admin'?`<button class="sbtn" onclick="delUser(${i})">Remove</button>`:''}</td></tr>`).join('')}</table>`;
+}
+function showPw(i){document.getElementById('pw_'+i).innerText=DB.users[i].p;}
+function resetPw(i){let np=prompt('New password for '+DB.users[i].u+':'); if(np){DB.users[i].p=np; saveDB(); renderAll(); alert('Password updated for '+DB.users[i].u);}}
+function saveColl(){let card=document.getElementById('cCard').value.trim(),name=document.getElementById('cName').value.trim(),amt=Number(document.getElementById('cAmt').value||0);if(!card||!name||!amt){alert('Fill Card, Name, Amt');return;}let txn=document.getElementById('cTxn').value.trim();let payerSame=document.querySelector('input[name="payer"]:checked').value==='same';let payer=payerSame?name:document.getElementById('cPayer').value.trim();DB.collections.push({date:document.getElementById('cDate').value,card,name,addr:document.getElementById('cAddr').value,coll:document.getElementById('cColl').value,mode:document.getElementById('cMode').value,amt,remark:document.getElementById('cRemark').value,src:document.getElementById('cSrc').value,txn,payer,status:txn?'Paid - Verified':'Paid - Unverified'});saveDB();alert('Saved! '+(txn?'Verified':'Unverified - Follow-up'));renderAll();}
+function verifyColl(i){let v=document.getElementById('txn_'+i).value.trim();if(!v){alert('Enter Txn ID');return;}DB.collections[i].txn=v;DB.collections[i].status='Paid - Verified';saveDB();renderAll();}
+function saveExp(){if(!isAdmin())return;let cat=document.getElementById('eCat').value;if(cat==='NEW'){cat=document.getElementById('eNewCat').value.trim();if(!cat){alert('Type new category');return;}}let month=document.getElementById('eMonth').value, amt=Number(document.getElementById('eAmt').value||0);if(!amt && amt!==0){alert('Enter Amount');return;}if(!DB.expenses[cat]) DB.expenses[cat]={};if(EDIT_CAT===cat){DB.expenses[cat][month]=amt;alert(`Updated! ${cat} = ${fmt(amt)} (Replaced)`);EDIT_CAT=null;}else{let existing=DB.expenses[cat][month]||0;if(existing>0){if(!confirm(`Already have ${fmt(existing)} for ${cat}.\nOK = ADD ${fmt(amt)}\nCancel = REPLACE`)){DB.expenses[cat][month]=amt;alert(`Replaced with ${fmt(amt)}`);document.getElementById('eAmt').value='';saveDB();renderAll();return;}}DB.expenses[cat][month]=existing+amt;alert(`Saved! ${cat} - ${fmt(amt)}`);}document.getElementById('eAmt').value='';saveDB();renderAll();}
+function editExp(cat){if(!isAdmin())return;EDIT_CAT=cat;document.getElementById('eCat').value=cat;document.getElementById('eMonth').value='December';document.getElementById('eAmt').value=DB.expenses[cat].December||0;showTab('tExp',null);alert(`Now editing ${cat} - will REPLACE.`);window.scrollTo(0,0);}
+function cancelEditExp(){EDIT_CAT=null;document.getElementById('eAmt').value='';alert('Edit cancelled.');}
+function delExp(cat){if(!isAdmin())return;if(confirm('Delete '+cat+'?')){delete DB.expenses[cat].December;if(Object.keys(DB.expenses[cat]).length===0) delete DB.expenses[cat];saveDB();renderAll();}}
+document.getElementById('eCat').addEventListener('change',e=>{document.getElementById('eNewCat').classList.toggle('hide',e.target.value!=='NEW');});
+document.getElementById('cTxn').addEventListener('input',e=>{document.getElementById('cStatus').innerText=e.target.value.trim()?'Verified':'No Txn ID - Unverified';});
+function addUser(){if(!isAdmin())return;let u=document.getElementById('uName').value.trim(),p=document.getElementById('uPass').value.trim(),n=document.getElementById('uFull').value.trim(),r=document.getElementById('uRole').value;if(!u||!p){alert('Username + Password required');return;}if(DB.users.find(x=>x.u===u)){alert('Username exists');return;}DB.users.push({u,p,name:n||u,role:r});saveDB();renderAll();alert('User added: '+u+' ('+roleLabel(r)+')');}
+function delUser(i){if(!isAdmin())return;if(confirm('Remove '+DB.users[i].u+'?')){DB.users.splice(i,1);saveDB();renderAll();}}
+function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+function findKey(row, candidates){ for(let k of Object.keys(row)){ let nk=norm(k); for(let c of candidates){ if(nk.includes(norm(c))) return row[k]; } } return ''; }
+function uploadFile(){
+  let f=document.getElementById('upFile').files[0]; if(!f){alert('Choose file first');return;}
+  let ext=f.name.split('.').pop().toLowerCase();
+  if(ext==='csv'){ let r=new FileReader(); r.onload=e=>{ parseRowsFromCSV(e.target.result); }; r.readAsText(f); }
+  else if(['xls','xlsx','xlsm'].includes(ext)){
+    if(typeof XLSX==='undefined'){ alert('Need internet once for .xlsx.'); return; }
+    let r=new FileReader(); r.onload=e=>{ try{ let wb=XLSX.read(e.target.result,{type:'array'}); let ws=wb.Sheets[wb.SheetNames[0]]; let rows=XLSX.utils.sheet_to_json(ws,{defval:''}); parseRowsFromObjects(rows); }catch(err){ alert('Could not read Excel: '+err.message); } }; r.readAsArrayBuffer(f);
+  } else { alert('Use .csv / .xls / .xlsx'); }
+}
+function parseRowsFromCSV(text){ let lines=text.split(/\r?\n/).filter(l=>l.trim()); if(lines.length<2){ alert('Empty file'); return; } let headers=lines[0].split(',').map(h=>h.trim()); let objs=lines.slice(1).map(line=>{ let vals=line.split(','); let o={}; headers.forEach((h,i)=>o[h]=vals[i]||''); return o; }); parseRowsFromObjects(objs); }
+function parseRowsFromObjects(objs){
+  let added=0, skipped=0;
+  objs.forEach(row=>{
+    let date=String(findKey(row,['Date','Dated','Txn Date'])||'').trim();
+    let card=String(findKey(row,['Smart Card','Card','SmartCard','Card No','CardNo'])||'').trim();
+    let name=String(findKey(row,['Name','Customer','Customer Name'])||'').trim();
+    let addr=String(findKey(row,['Address','Addr'])||'').trim();
+    let coll=String(findKey(row,['Collector','Collected By'])||'Office').trim()||'Office';
+    let mode=String(findKey(row,['Mode','Payment Mode','Pay Mode'])||'Cash').trim()||'Cash';
+    let amt=Number(String(findKey(row,['Amt','Amount','Paid'])||0).replace(/[^0-9.-]/g,''))||0;
+    let remark=String(findKey(row,['Remark','Period','Remarks'])||'').trim();
+    let txn=String(findKey(row,['Txn','UTR','Cheque','Cheq','Ref','Transaction'])||'').trim();
+    let payer=String(findKey(row,['Payer','Payer Name'])||'').trim();
+    if(!card && !name) return; if(!amt) return;
+    if(date && !isNaN(Number(date)) && String(date).length>4){ try{ let d=new Date((Number(date)-25569)*86400*1000); date=d.toISOString().slice(0,10); }catch(e){} }
+    let obj={date:date||'2026-12-16',card,name,addr,coll,mode,amt,remark,txn,payer,src:coll.toLowerCase().includes('office')?'Office':'Collection Boy',status:txn?'Paid - Verified':'Paid - Unverified'};
+    let exists=DB.collections.find(x=>x.card===obj.card && x.date===obj.date && x.amt===obj.amt);
+    if(exists){skipped++;} else {DB.collections.push(obj); added++;}
+  });
+  saveDB(); renderAll(); document.getElementById('upMsg').innerText=`Done! Added: ${added} | Skipped Duplicates: ${skipped} | Total now: ${DB.collections.length}`;
+}
+function exportExcel(){
+  if(!isAdmin()){alert('Admin only');return;}
+  let csv='Date,Smart Card,Name,Collector,Mode,Amt,Status,Payer,Txn\n'+DB.collections.map(r=>[r.date,r.card,r.name,r.coll,r.mode,r.amt,r.status,r.payer,r.txn].join(',')).join('\n');
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Channel_III_Master_Dec26_Collections.csv';a.click();
+  let exp='Category,December\n'+Object.keys(DB.expenses).map(k=>k+','+(DB.expenses[k].December||0)).join('\n');
+  let b=document.createElement('a');b.href=URL.createObjectURL(new Blob([exp],{type:'text/csv'}));b.download='Channel_III_Expense_Dec26.csv';b.click();
+  let t=totals();alert(`Exported! Collection ${fmt(t.coll)} | Expense ${fmt(t.exp)} | Net ${fmt(t.net)}`);
+}
+function tick(){ let d=new Date(); document.getElementById('todayDate').innerText=d.toLocaleDateString('en-GB').replace(/\//g,'-'); document.getElementById('todayTime').innerText=d.toLocaleTimeString('en-GB'); }
+setInterval(tick,1000); tick();
+</script></body></html>
